@@ -1,0 +1,3 @@
+const MONTHLY_BUDGET = 4000;
+
+export { MONTHLY_BUDGET };
