@@ -18,6 +18,7 @@ left, and find any record by title, category, date or amount. Built with **React
 - **Filter** by category, and combine it with search
 - **Sort** by date or amount, in both directions
 - **Clear messages**: "List is empty!" when there is no data, "Not Found" when nothing matches
+- **Dark mode**: switch with the sun/moon button; the browser remembers the choice
 - **Responsive** from small phones to desktop
 
 There is no database. Records live in React state, so a page reload brings back the sample data.
@@ -63,7 +64,13 @@ component  →  dispatch(action)  →  expenseReducer  →  new state  →  Cont
 - The total, the remaining budget and the visible list are **calculated**, not stored, so they
   can't get out of step with the expenses.
 - What you type in the form stays in `ExpenseForm` with `useState`, because no other component
-  needs it.
+  needs it. The dark mode switch in `ThemeToggle` works the same way.
+
+## How dark mode works
+
+Components use named colours such as `bg-surface` and `text-ink` instead of fixed ones. Each
+name has a light and a dark value in `src/index.css`. The button only adds or removes the `dark`
+class on `<html>`, and every colour follows.
 
 ## Project structure
 
@@ -72,6 +79,8 @@ src/
 ├── App.jsx                      # wraps the page in the provider
 ├── Page.jsx                     # page layout and dialogs
 ├── Header.jsx, Footer.jsx
+├── ThemeToggle.jsx              # sun/moon button
+├── index.css                    # light and dark colours
 ├── context/
 │   ├── index.js                 # ExpenseContext and the useExpenses hook
 │   └── ExpenseProvider.jsx      # runs useReducer and shares the state

@@ -23,16 +23,16 @@ export default function ExpenseModal() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/50 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/50 dark:bg-black/60 backdrop-blur-xs">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-[#111827]/15 shadow-2xl"
+        className="bg-surface rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-ink/15 shadow-2xl"
       >
-        <div className="flex items-center justify-between pb-4 border-b border-[#111827]/10 mb-6">
+        <div className="flex items-center justify-between pb-4 border-b border-ink/10 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFF5E6] flex items-center justify-center border border-[#111827]/10">
+            <div className="w-10 h-10 rounded-2xl bg-soft flex items-center justify-center border border-ink/10">
               <svg
                 className="h-5 w-5"
                 fill="none"
@@ -51,7 +51,7 @@ export default function ExpenseModal() {
               <h2 id="modal-title" className="text-lg font-bold">
                 {expenseToEdit ? "Edit Expense" : "Add New Expense"}
               </h2>
-              <p className="text-xs text-[#6B7280]">
+              <p className="text-xs text-muted">
                 {expenseToEdit
                   ? "Update the details of this transaction"
                   : "Enter details to record this transaction"}
@@ -62,7 +62,7 @@ export default function ExpenseModal() {
             type="button"
             onClick={handleClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-xl bg-[#FFF5E6] hover:bg-[#FAD4C0] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-xl bg-soft hover:bg-tint flex items-center justify-center transition-colors cursor-pointer"
           >
             <svg
               className="h-4 w-4"

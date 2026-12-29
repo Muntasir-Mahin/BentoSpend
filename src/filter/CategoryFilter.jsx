@@ -22,8 +22,8 @@ export default function CategoryFilter({ selected, onChange }) {
             aria-pressed={isSelected}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition-all cursor-pointer ${
               isSelected
-                ? "bg-[#111827] text-white border-[#111827] shadow-sm"
-                : "bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 border-[#111827]/10"
+                ? "bg-ink text-surface border-ink shadow-sm"
+                : "bg-soft hover:bg-tint/50 border-ink/10"
             }`}
           >
             {option.label}

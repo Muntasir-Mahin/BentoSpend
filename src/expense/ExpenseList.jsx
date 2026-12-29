@@ -18,7 +18,7 @@ export default function ExpenseList() {
             {visibleExpenses.length === 1 ? "Record" : "Records"}
           </span>
         </div>
-        <p className="hidden sm:block text-xs text-[#6B7280]">
+        <p className="hidden sm:block text-xs text-muted">
           Click pencil to edit, trash to delete
         </p>
       </div>

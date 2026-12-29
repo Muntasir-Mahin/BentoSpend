@@ -6,7 +6,7 @@ import FormField from "./FormField";
 const emptyForm = { title: "", amount: "", category: "", date: "", note: "" };
 
 const inputStyle =
-  "w-full px-4 py-2.5 bg-[#FFF5E6]/40 border border-[#111827]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#80A1C1] focus:bg-white transition-all";
+  "w-full px-4 py-2.5 bg-soft/40 border border-ink/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#80A1C1] focus:bg-surface transition-all";
 
 export default function ExpenseForm({ expenseToEdit, onSave, onClose })  {
   const [formData, setFormData] = useState(expenseToEdit ?? emptyForm);
@@ -37,7 +37,7 @@ export default function ExpenseForm({ expenseToEdit, onSave, onClose })  {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {error && (
-        <p role="alert" className="p-3 rounded-2xl bg-[#DC2626]/10 border border-[#DC2626]/20 text-[#DC2626] text-xs font-medium">
+        <p role="alert" className="p-3 rounded-2xl bg-danger/10 border border-danger/20 text-danger text-xs font-medium">
           {error}
         </p>
       )}
@@ -58,7 +58,7 @@ export default function ExpenseForm({ expenseToEdit, onSave, onClose })  {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <FormField id="amount" label="Amount ($)">
           <div className="relative">
-            <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#6B7280] font-mono text-sm font-semibold">
+            <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-muted font-mono text-sm font-semibold">
               $
             </span>
             <input
@@ -125,17 +125,17 @@ export default function ExpenseForm({ expenseToEdit, onSave, onClose })  {
         ></textarea>
       </FormField>
 
-      <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#111827]/10">
+      <div className="pt-4 flex items-center justify-end gap-3 border-t border-ink/10">
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#FFF5E6] hover:bg-[#FAD4C0]/40 transition-colors cursor-pointer"
+          className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-soft hover:bg-tint/40 transition-colors cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="px-6 py-2.5 rounded-xl text-sm font-semibold bg-[#FAD4C0] hover:bg-[#f5c0a7] active:scale-[0.98] transition-all shadow-sm border border-[#111827]/10 cursor-pointer"
+          className="px-6 py-2.5 rounded-xl text-sm font-semibold bg-[#FAD4C0] hover:bg-[#f5c0a7] text-[#111827] active:scale-[0.98] transition-all shadow-sm border border-ink/10 cursor-pointer"
         >
           {expenseToEdit ? "Update Expense" : "Save Expense"}
         </button>
