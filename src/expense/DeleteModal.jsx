@@ -1,4 +1,8 @@
-export default function DeleteModal({ title, onConfirm, onClose }) {
+import { useExpenses } from "../context";
+
+export default function DeleteModal() {
+  const { expenseToDelete, dispatch } = useExpenses();
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/50 backdrop-blur-xs">
       <div
@@ -15,13 +19,13 @@ export default function DeleteModal({ title, onConfirm, onClose }) {
         <h2 id="delete-title" className="text-lg font-bold">Delete Expense?</h2>
         <p className="text-xs text-[#6B7280] mt-1.5 mb-6 break-words">
           Are you sure you want to remove{" "}
-          <span className="font-semibold text-[#111827]">{title}</span>? This
+          <span className="font-semibold text-[#111827]">{expenseToDelete.title}</span>? This
           action cannot be undone.
         </p>
         <div className="flex items-center justify-center gap-3">
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => dispatch({ type: "delete_cancelled" })}
             autoFocus
             className="w-full py-2.5 rounded-xl text-xs font-semibold bg-[#FFF5E6] hover:bg-[#FAD4C0]/40 transition-all cursor-pointer"
           >
@@ -29,7 +33,9 @@ export default function DeleteModal({ title, onConfirm, onClose }) {
           </button>
           <button
             type="button"
-            onClick={onConfirm}
+            onClick={() =>
+              dispatch({ type: "expense_deleted", id: expenseToDelete.id })
+            }
             className="w-full py-2.5 rounded-xl text-xs font-semibold text-white bg-[#DC2626] hover:bg-[#b91c1c] transition-all shadow-sm cursor-pointer"
           >
             Delete

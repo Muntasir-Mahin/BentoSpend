@@ -1,5 +1,27 @@
+import { useExpenses } from "../context";
 import ExpenseForm from "./ExpenseForm";
-export default function ExpenseModal({ expenseToEdit, onSave, onClose }) {
+
+export default function ExpenseModal() {
+  const { expenseToEdit, dispatch } = useExpenses();
+
+  function handleClose() {
+    dispatch({ type: "form_closed" });
+  }
+
+  function handleSave(expenseData) {
+    if (expenseToEdit) {
+      dispatch({
+        type: "expense_updated",
+        expense: { ...expenseToEdit, ...expenseData },
+      });
+    } else {
+      dispatch({
+        type: "expense_added",
+        expense: { ...expenseData, id: crypto.randomUUID(), type: "expense" },
+      });
+    }
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/50 backdrop-blur-xs">
       <div
@@ -38,7 +60,7 @@ export default function ExpenseModal({ expenseToEdit, onSave, onClose }) {
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="Close"
             className="w-8 h-8 rounded-xl bg-[#FFF5E6] hover:bg-[#FAD4C0] flex items-center justify-center transition-colors cursor-pointer"
           >
@@ -60,8 +82,8 @@ export default function ExpenseModal({ expenseToEdit, onSave, onClose }) {
 
         <ExpenseForm
           expenseToEdit={expenseToEdit}
-          onSave={onSave}
-          onClose={onClose}
+          onSave={handleSave}
+          onClose={handleClose}
         />
       </div>
     </div>

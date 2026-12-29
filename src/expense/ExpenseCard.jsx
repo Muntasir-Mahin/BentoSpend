@@ -1,7 +1,9 @@
+import { useExpenses } from "../context";
 import { getCategory } from "../data/categories";
 import { formatAmount, formatDate } from "../utils/expense-utility";
 
-export default function ExpenseCard({ expense , onEditClick, onDeleteClick}) {
+export default function ExpenseCard({ expense }) {
+  const { dispatch } = useExpenses();
   const category = getCategory(expense.category);
 
   return (
@@ -39,7 +41,7 @@ export default function ExpenseCard({ expense , onEditClick, onDeleteClick}) {
           <button
             type="button"
             title="Edit Expense"
-             onClick={() => onEditClick(expense)}
+             onClick={() => dispatch({ type: "form_opened", expense })}
             className="p-2 rounded-xl bg-[#FFF5E6] hover:bg-[#FAD4C0] border border-[#111827]/10 transition-colors cursor-pointer"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -49,7 +51,7 @@ export default function ExpenseCard({ expense , onEditClick, onDeleteClick}) {
           <button
             type="button"
             title="Delete Expense"
-            onClick={() => onDeleteClick(expense)}
+            onClick={() => dispatch({ type: "delete_requested", expense })}
             className="p-2 rounded-xl bg-[#FFF5E6] hover:bg-[#DC2626]/15 hover:text-[#DC2626] border border-[#111827]/10 transition-colors cursor-pointer"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
