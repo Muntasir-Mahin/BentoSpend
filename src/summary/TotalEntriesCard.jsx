@@ -1,4 +1,4 @@
-export default function TotalEntriesCard({ count }) {
+export default function TotalEntriesCard({ count, visibleCount }) {
   return (
     <div className="bg-white rounded-3xl p-6 border border-[#111827]/10 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
       <div>
@@ -16,7 +16,11 @@ export default function TotalEntriesCard({ count }) {
       </div>
       <div className="mt-4 pt-3 border-t border-[#111827]/5 flex items-center justify-between text-xs text-[#6B7280]">
         <span>Active in list</span>
-        <span className="font-medium text-[#111827]">Showing all items</span>
+        <span className="font-medium text-[#111827]">
+          {visibleCount === count
+            ? "Showing all items"
+            : `Showing ${visibleCount} of ${count}`}
+        </span>
       </div>
     </div>
   );
