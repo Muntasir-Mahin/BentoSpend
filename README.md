@@ -4,6 +4,8 @@ An expense and budget manager. Record what you spend, see how much of the monthl
 left, and find any record by title, category, date or amount. Built with **React** and
 **Tailwind CSS** for Assignment 3 of the Learn with Sumit React course.
 
+**Live site:** https://bentospend-phi.vercel.app
+
 ## Features
 
 - **Add, edit and delete expenses** in a dialog, without any page reload
